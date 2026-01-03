@@ -1,0 +1,16 @@
+services:
+  analytics_api:
+    build: ./analytics_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./analytics_api/data:/app/data
+
+  agent_service:
+    build: ./agent_service
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./agent_service/.env
+    depends_on:
+      - analytics_api
